@@ -2,15 +2,17 @@
 
 ## 配置文件命名
 
-dotbot.conf.{环境}.{设备/操作系统}.conf.yaml
+`dotbot.{操作系统}.conf.yaml`
 
 ```sh
 # 安装
-pipx install dotbot==1.23.0
+pipx install dotbot==1.24.0
 
 # 使用
 dotbot -c install.conf.yaml
 
+# 详细输出 and Dry-Run
+dotbot -c install.conf.yaml -v --dry-run
 ```
 
 ## Rime 操作
