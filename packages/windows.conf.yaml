@@ -1,0 +1,18 @@
+- scoop:
+    buckets: [main]
+    apps:
+      - git
+      - neovim
+      - ripgrep
+      - lazygit
+
+# 上游 Scoop 插件仅负责安装；显式更新通过 Dotbot shell 执行。
+# update 会更新本机所有已安装的 Scoop 软件。
+- shell:
+    - command: powershell.exe -NoProfile -Command "scoop update; if (-not $?) { exit 1 }; exit $LASTEXITCODE"
+      stdout: true
+      stderr: true
+- shell:
+    - command: powershell.exe -NoProfile -Command "scoop update '*'; if (-not $?) { exit 1 }; exit $LASTEXITCODE"
+      stdout: true
+      stderr: true

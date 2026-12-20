@@ -1,15 +1,13 @@
 [project]
 name = "dotfiles"
 version = "0.1.0"
-description = "Add your description here"
+description = "Dotbot configuration and software manifests"
 readme = "README.md"
 authors = [
     { name = "Jackylee", email = "jieli.work@qq.com" }
 ]
 requires-python = ">=3.13"
-dependencies = [
-    "dotbot",
-]
+dependencies = []
 
 [tool.uv]
 package = false

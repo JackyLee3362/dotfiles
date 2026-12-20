@@ -2,6 +2,14 @@
 - defaults:
     link:
       relink: true
+      create: true
+
+# 首次安装雾凇；已有仓库跳过，非空非仓库目录由 Git 报错并保留。
+- shell:
+    - command: if not exist "%APPDATA%\Rime\.git" git clone --depth 1 https://github.com/iDvel/rime-ice.git "%APPDATA%\Rime"
+      description: 安装雾凇拼音
+      stdout: true
+      stderr: true
 
 # 清理无用的符号链接
 - clean: ["${USERPROFILE}"]

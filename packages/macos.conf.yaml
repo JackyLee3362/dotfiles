@@ -1,0 +1,16 @@
+- brew:
+    - git
+    - neovim
+    - ripgrep
+    - lazygit
+
+# 上游 Brew 插件仅负责安装；显式更新通过 Dotbot shell 执行。
+# update 会更新本机所有已安装的 Homebrew 软件。
+- shell:
+    - command: brew update
+      stdout: true
+      stderr: true
+- shell:
+    - command: brew upgrade
+      stdout: true
+      stderr: true
