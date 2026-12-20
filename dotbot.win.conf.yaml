@@ -11,34 +11,34 @@
     # uv 配置
     ${APPDATA}/uv/uv.toml:
       create: true
-      path: src/uv/uv.toml
+      path: config/uv/uv.toml
     # ------------------------ vim 配置 --------------------------------
     # vim 配置
-    ${USERPROFILE}/.vimrc: src/vim/vimrc
+    ${USERPROFILE}/.vimrc: config/vim/vimrc
     # idea 配置
-    ${USERPROFILE}/.ideavimrc: src/idea/ideavimrc
+    ${USERPROFILE}/.ideavimrc: config/idea/ideavimrc
     # neovim 配置
-    ${LOCALAPPDATA}/nvim: src/nvim
+    ${LOCALAPPDATA}/nvim: config/nvim
     # ------------------------ tool 配置 --------------------------------
     # lazygit 配置
-    ${LOCALAPPDATA}/lazygit/config.yml: src/git/lazygit.yml
+    ${LOCALAPPDATA}/lazygit/config.yml: config/git/lazygit.yml
     # maven 配置
-    ${USERPROFILE}/.m2/settings.xml: src/maven/settings.xml
+    ${USERPROFILE}/.m2/settings.xml: config/maven/settings.xml
     # ------------------------ shell 配置 --------------------------------
     # powershell 5 配置
-    ${USERPROFILE}/Documents/WindowsPowerShell/profile.ps1: src/shell/profile.ps1
+    ${USERPROFILE}/Documents/WindowsPowerShell/profile.ps1: config/shell/profile.ps1
     # powershell 7 配置
-    ${USERPROFILE}/Documents/PowerShell/profile.ps1: src/shell/profile.ps1
+    ${USERPROFILE}/Documents/PowerShell/profile.ps1: config/shell/profile.ps1
     # Rime 配置
     ${APPDATA}/Rime/default.custom.yaml:
       type: symlink
-      path: src/rime/default.custom.yaml
+      path: config/rime/default.custom.yaml
     ${APPDATA}/Rime/weasel.custom.yaml:
       type: symlink 
-      path: src/rime/weasel.custom.yaml
+      path: config/rime/weasel.custom.yaml
     ${APPDATA}/Rime/rime_ice.custom.yaml:
       type: symlink
-      path: src/rime/rime_ice.custom.yaml
+      path: config/rime/rime_ice.custom.yaml
     ${APPDATA}/Rime/dotfiles_phrase.txt:
       type: symlink
-      path: src/rime/custom_phrase.txt
+      path: config/rime/custom_phrase.txt

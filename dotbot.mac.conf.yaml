@@ -7,23 +7,23 @@
 
 - link:
     # vim 配置
-    ~/.vimrc: src/vim/vimrc
+    ~/.vimrc: config/vim/vimrc
     # idea 配置
-    ~/.ideavimrc: src/idea/ideavimrc
+    ~/.ideavimrc: config/idea/ideavimrc
     # zshrc 配置 {os:操作系统}.{device:设备}.{env:环境}.{文件名}
-    ~/.zshrc: src/shell/mac.work.zshrc
-    # ~/.p10k.zsh: src/shell/.p10k.zsh
+    ~/.zshrc: config/shell/mac.work.zshrc
+    # ~/.p10k.zsh: config/shell/.p10k.zsh
     # linux / macos 专属
-    ~/.config/nvim: src/nvim
+    ~/.config/nvim: config/nvim
     # uv 配置
-    ~/.config/uv/uv.toml: src/uv/uv.toml
+    ~/.config/uv/uv.toml: config/uv/uv.toml
     # tmux 配置
-    ~/.tmux.conf: src/shell/tmux.conf
+    ~/.tmux.conf: config/shell/tmux.conf
     # Rime 配置
     ~/Library/Rime/default.custom.yaml:
-      path: src/rime/default.custom.yaml
+      path: config/rime/default.custom.yaml
     ~/Library/Rime/squirrel.custom.yaml:
-      path: src/rime/squirrel.custom.yaml
+      path: config/rime/squirrel.custom.yaml
     ~/Library/Rime/rime_ice.custom.yaml:
-      path: src/rime/rime_ice.custom.yaml
-    ~/Library/Rime/dotfiles_phrase.txt: src/rime/custom_phrase.txt
+      path: config/rime/rime_ice.custom.yaml
+    ~/Library/Rime/dotfiles_phrase.txt: config/rime/custom_phrase.txt

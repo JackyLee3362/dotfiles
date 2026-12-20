@@ -7,13 +7,13 @@
 
 - link:
     # vim 配置
-    ~/.vimrc: src/vim/vimrc
+    ~/.vimrc: config/vim/vimrc
     # idea 配置
-    ~/.ideavimrc: src/idea/ideavimrc
+    ~/.ideavimrc: config/idea/ideavimrc
     # zshrc 配置 {os:操作系统}.{device:设备}.{env:环境}.{文件名}
-    ~/.zshrc: src/shell/linux.zshrc
-    ~/.p10k.zsh: src/shell/.p10k.zsh
+    ~/.zshrc: config/shell/linux.zshrc
+    ~/.p10k.zsh: config/shell/.p10k.zsh
     # linux / macos 专属
-    ~/.config/nvim: src/nvim
+    ~/.config/nvim: config/nvim
     # uv 配置
-    ~/.config/uv/uv.toml: src/uv/uv.toml
+    ~/.config/uv/uv.toml: config/uv/uv.toml

@@ -2,9 +2,9 @@
 
 ## 项目结构
 
-配置按软件放在 `src/<软件>/`，例如 `src/uv/uv.toml`、`src/maven/settings.xml`、`src/idea/ideavimrc` 和 `src/rime/`。Shell、iTerm2、tmux 的少量配置统一平铺在 `src/shell/`，例如 `profile.ps1`、`iterm2-trigger.json` 和 `tmux.conf`，不设子目录；不再使用 `home/`、`windows/` 目录。
+配置按软件放在 `config/<软件>/`，例如 `config/uv/uv.toml`、`config/maven/settings.xml`、`config/idea/ideavimrc` 和 `config/rime/`。Shell、iTerm2、tmux 的少量配置统一平铺在 `config/shell/`，例如 `profile.ps1`、`iterm2-trigger.json` 和 `tmux.conf`，不设子目录；不再使用 `home/`、`windows/` 目录。
 
-根目录的 `dotbot.*.conf.yaml` 是各平台链接入口；`src/system/` 是 Windows、macOS 通用启动入口，使用方法见 [system 说明](src/system/README.md)；`scripts/` 是维护脚本；`docs/install-notes/` 保留安装笔记；`backup/` 是软件清单快照。uv 只管理工具依赖，不构建 Python 包。
+根目录的 `dotbot.*.conf.yaml` 是各平台链接入口；`src/` 集中存放 Python 脚本；`scripts/` 存放 PowerShell、Bash 入口和使用说明，见 [脚本说明](scripts/README.md)；`docs/install-notes/` 保留安装笔记；`backup/` 是软件清单快照。uv 只管理工具依赖，不构建 Python 包。
 
 从旧结构升级后，重新执行对应平台的 Dotbot 命令，修复指向旧源路径的链接。软件安装方案与插件示例见 [软件管理方案](docs/software-management.md)，当前未接入安装插件。
 
@@ -47,7 +47,7 @@ dotbot -c xxx.yaml -v --dry-run
 
 旧版 Dotbot 链接的目标可能是 `dotfiles/rime-ice`、`src/rime-custom` 或其他旧位置。移除旧链接时只移除链接本身，不删除其指向的源文件。新配置不再链接 `custom_phrase.txt`，而是通过 `rime_ice.custom.yaml` 让全拼读取 `dotfiles_phrase.txt`，保留上游跟踪的 `custom_phrase.txt` 不变。
 
-若已经有自定义的 `rime_ice.custom.yaml`，先把需要的选项合并到 `src/rime/rime_ice.custom.yaml`，再备份并移走冲突文件。其他个人配置目标存在真实文件时同样先合并、备份，避免强制覆盖。
+若已经有自定义的 `rime_ice.custom.yaml`，先把需要的选项合并到 `config/rime/rime_ice.custom.yaml`，再备份并移走冲突文件。其他个人配置目标存在真实文件时同样先合并、备份，避免强制覆盖。
 
 ### Windows / PowerShell
 
@@ -104,7 +104,7 @@ git -C "$rime_user_dir" pull --ff-only
 
 自定义路径需要同步替换上面的变量。遇到本地修改或冲突先停下处理，不执行强制 reset；更新后重新部署。
 
-自己的配置保存在 `src/rime/`，不要直接修改上游方案。`dotfiles_phrase.txt` 是个人额外文件，Git 可能将它显示为未跟踪文件；可在该 Rime 仓库的 `.git/info/exclude` 中加入 `/dotfiles_phrase.txt`，无需修改上游 `.gitignore`。
+自己的配置保存在 `config/rime/`，不要直接修改上游方案。`dotfiles_phrase.txt` 是个人额外文件，Git 可能将它显示为未跟踪文件；可在该 Rime 仓库的 `.git/info/exclude` 中加入 `/dotfiles_phrase.txt`，无需修改上游 `.gitignore`。
 
 当前使用全拼 `rime_ice`，按 `F3` 查看个人方案菜单；重新部署后检查短语和候选数量是否生效。新短语文件的表名已调整，旧用户目录里的 `custom_phrase.txt` 链接需要按前述迁移步骤处理。
 

@@ -7,7 +7,7 @@
 采用每平台一份安装清单，避免把所有电脑当前装的软件直接变成必装项。
 
 ```text
-src/<软件>/                       # 自己维护的配置
+config/<软件>/                       # 自己维护的配置
 packages/windows.conf.yaml         # 计划：Scoop 清单
 packages/macos.conf.yaml           # 计划：brew / cask 清单
 packages/linux-apt.conf.yaml       # 计划：Debian/Ubuntu 清单
