@@ -7,21 +7,21 @@
 
 - link:
     # vim 配置
-    ~/.vimrc: home/.vimrc
+    ~/.vimrc: src/home/.vimrc
     # idea 配置
-    ~/.ideavimrc: home/.ideavimrc
+    ~/.ideavimrc: src/home/.ideavimrc
     # zshrc 配置 {os:操作系统}.{device:设备}.{env:环境}.{文件名}
-    ~/.zshrc: shell/mac.work.zshrc
-    # ~/.p10k.zsh: shell/.p10k.zsh
+    ~/.zshrc: src/shell/mac.work.zshrc
+    # ~/.p10k.zsh: src/shell/.p10k.zsh
     # linux / macos 专属
-    ~/.config/nvim: nvim
+    ~/.config/nvim: src/nvim
     # uv 配置
-    ~/.config/uv/uv.toml: home/uv.toml
+    ~/.config/uv/uv.toml: src/home/uv.toml
     # tmux 配置
-    ~/.tmux.conf: home/.tmux.conf
+    ~/.tmux.conf: src/home/.tmux.conf
     # Rime 配置
     ~/Library/Rime/default.custom.yaml:
-      path: rime-custom/default.custom.yaml
+      path: src/rime-custom/default.custom.yaml
     ~/Library/Rime/squirrel.custom.yaml:
-      path: rime-custom/squirrel.custom.yaml
-    ~/Library/Rime/custom_phrase.txt: rime-custom/custom_phrase.txt
+      path: src/rime-custom/squirrel.custom.yaml
+    ~/Library/Rime/custom_phrase.txt: src/rime-custom/custom_phrase.txt

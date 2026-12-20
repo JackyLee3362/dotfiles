@@ -1,5 +1,13 @@
 # Jacky's Config
 
+## 项目结构
+
+应用和 shell 配置统一存放在 `src/`，按原有分类组织：`home/`、`nvim/`、`shell/`、`rime-custom/`、`autohotkey/`、`karabiner/`、`iterm2/`、`windows/` 和 `conf/`（安装笔记）。
+
+根目录的 `dotbot.*.conf.yaml` 保留为各平台部署入口，`scripts/` 存放维护脚本，`docs/` 存放说明与迁移计划，`backup/` 存放导出的软件清单。`src/` 用于配置源文件，uv 仅管理工具依赖，不构建 Python 包。
+
+从旧目录结构升级后，需要重新执行对应平台的 Dotbot 命令，将已有符号链接更新到 `src/` 下的新位置。
+
 ## 前置条件
 
 ```sh
@@ -34,7 +42,7 @@ dotbot -c xxx.yaml -v --dry-run
 ### 已使用旧版链接的机器：先迁移
 
 本项目已移除雾凇拼音子模块。手动移除用户目录中指向旧 `dotfiles/rime-ice` 的链接项，只移除链接本身。
-保留指向 `rime-custom` 的个人配置链接，以及真实的 `build/`、用户词典等目录。确认没有遗留的雾凇源码链接后再安装。
+保留指向 `src/rime-custom` 的个人配置链接，以及真实的 `build/`、用户词典等目录。确认没有遗留的雾凇源码链接后再安装。
 
 ### Windows 安装
 
@@ -90,7 +98,7 @@ git pull --ff-only
 bash rime-install iDvel/rime-ice --deploy
 ```
 
-个人修改保存在 `rime-custom/` 的补丁和短语中，避免直接修改安装的方案和词库。安装或更新后检查个人配置链接是否仍指向本项目；若被替换为真实文件，先备份并移走该文件，再运行对应平台的 Dotbot 命令并重新部署。
+个人修改保存在 `src/rime-custom/` 的补丁和短语中，避免直接修改安装的方案和词库。安装或更新后检查个人配置链接是否仍指向本项目；若被替换为真实文件，先备份并移走该文件，再运行对应平台的 Dotbot 命令并重新部署。
 
 本项目的 `default.custom.yaml` 已选择全拼方案 `rime_ice`。重新部署后，切换到 Rime 测试中文输入，按 `F3` 查看本项目配置的方案菜单；出现编译错误时检查用户目录中的部署日志。
 
