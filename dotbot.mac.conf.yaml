@@ -25,12 +25,3 @@
     ~/Library/Rime/squirrel.custom.yaml:
       path: rime-custom/squirrel.custom.yaml
     ~/Library/Rime/custom_phrase.txt: rime-custom/custom_phrase.txt
-    ~/Library/Rime:
-      glob: true
-      path: rime-ice/*
-      exclude:
-        - .git*
-        - "**/custom_phrase.txt"
-        - .*custom.yaml
-# - shell:
-#   - [git submodule update --init --recursive, Installing submodules]

@@ -40,14 +40,3 @@
     ${APPDATA}/Rime/custom_phrase.txt:
       type: symlink
       path: rime-custom/custom_phrase.txt
-    ${APPDATA}/Rime:
-      # $env:APPDATA
-      type: symlink
-      glob: true
-      path: rime-ice/*
-      # path: rime-japanese/*
-      exclude:
-        - .git*
-        - rime-ice/custom_phrase.txt
-        - ".*custom.yaml"
-        - "**/*.md"
