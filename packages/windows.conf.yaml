@@ -7,12 +7,12 @@
       - lazygit
 
 # 上游 Scoop 插件仅负责安装；显式更新通过 Dotbot shell 执行。
-# update 会更新本机所有已安装的 Scoop 软件。
+# 仅更新下列软件；增删 apps 时同步调整更新命令。
 - shell:
     - command: powershell.exe -NoProfile -Command "scoop update; if (-not $?) { exit 1 }; exit $LASTEXITCODE"
       stdout: true
       stderr: true
 - shell:
-    - command: powershell.exe -NoProfile -Command "scoop update '*'; if (-not $?) { exit 1 }; exit $LASTEXITCODE"
+    - command: powershell.exe -NoProfile -Command "scoop update git neovim ripgrep lazygit; if (-not $?) { exit 1 }; exit $LASTEXITCODE"
       stdout: true
       stderr: true

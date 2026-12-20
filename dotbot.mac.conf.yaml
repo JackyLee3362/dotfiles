@@ -4,12 +4,6 @@
       relink: true
       create: true
 
-- shell:
-    - command: if [ ! -e "$HOME/Library/Rime/.git" ]; then git clone --depth 1 https://github.com/iDvel/rime-ice.git "$HOME/Library/Rime"; fi
-      description: 安装雾凇拼音
-      stdout: true
-      stderr: true
-
 - clean: ["~"]
 
 - link:
@@ -26,11 +20,36 @@
     ~/.config/uv/uv.toml: config/uv/uv.toml
     # tmux 配置
     ~/.tmux.conf: config/shell/tmux.conf
-    # Rime 配置
+    # 雾凇源码：仅链接 YAML 和资源目录，不链接 build / 用户数据。
+    ~/Library/Rime:
+      glob: true
+      path: rime-ice/*.yaml
+      exclude:
+        - rime-ice/*.custom.yaml
+        - rime-ice/recipe.yaml
+      force: true
+    ~/Library/Rime/cn_dicts:
+      path: rime-ice/cn_dicts
+      force: true
+    ~/Library/Rime/en_dicts:
+      path: rime-ice/en_dicts
+      force: true
+    ~/Library/Rime/lua:
+      path: rime-ice/lua
+      force: true
+    ~/Library/Rime/opencc:
+      path: rime-ice/opencc
+      force: true
+    # Rime 个人配置
     ~/Library/Rime/default.custom.yaml:
+      force: true
       path: config/rime/default.custom.yaml
     ~/Library/Rime/squirrel.custom.yaml:
+      force: true
       path: config/rime/squirrel.custom.yaml
     ~/Library/Rime/rime_ice.custom.yaml:
+      force: true
       path: config/rime/rime_ice.custom.yaml
-    ~/Library/Rime/dotfiles_phrase.txt: config/rime/custom_phrase.txt
+    ~/Library/Rime/dotfiles_phrase.txt:
+      force: true
+      path: config/rime/custom_phrase.txt

@@ -4,13 +4,6 @@
       relink: true
       create: true
 
-# 首次安装雾凇；已有仓库跳过，非空非仓库目录由 Git 报错并保留。
-- shell:
-    - command: if not exist "%APPDATA%\Rime\.git" git clone --depth 1 https://github.com/iDvel/rime-ice.git "%APPDATA%\Rime"
-      description: 安装雾凇拼音
-      stdout: true
-      stderr: true
-
 # 清理无用的符号链接
 - clean: ["${USERPROFILE}"]
 
@@ -37,16 +30,40 @@
     ${USERPROFILE}/Documents/WindowsPowerShell/profile.ps1: config/shell/profile.ps1
     # powershell 7 配置
     ${USERPROFILE}/Documents/PowerShell/profile.ps1: config/shell/profile.ps1
-    # Rime 配置
+    # 雾凇源码：仅链接 YAML 和资源目录，不链接 build / 用户数据。
+    ${APPDATA}/Rime:
+      glob: true
+      path: rime-ice/*.yaml
+      exclude:
+        - rime-ice/*.custom.yaml
+        - rime-ice/recipe.yaml
+      force: true
+    ${APPDATA}/Rime/cn_dicts:
+      path: rime-ice/cn_dicts
+      force: true
+    ${APPDATA}/Rime/en_dicts:
+      path: rime-ice/en_dicts
+      force: true
+    ${APPDATA}/Rime/lua:
+      path: rime-ice/lua
+      force: true
+    ${APPDATA}/Rime/opencc:
+      path: rime-ice/opencc
+      force: true
+    # Rime 个人配置
     ${APPDATA}/Rime/default.custom.yaml:
+      force: true
       type: symlink
       path: config/rime/default.custom.yaml
     ${APPDATA}/Rime/weasel.custom.yaml:
+      force: true
       type: symlink 
       path: config/rime/weasel.custom.yaml
     ${APPDATA}/Rime/rime_ice.custom.yaml:
+      force: true
       type: symlink
       path: config/rime/rime_ice.custom.yaml
     ${APPDATA}/Rime/dotfiles_phrase.txt:
+      force: true
       type: symlink
       path: config/rime/custom_phrase.txt
