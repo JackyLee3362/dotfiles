@@ -26,7 +26,7 @@ dotbot --plugin src/scoop.py -c packages/windows.conf.yaml --only scoop --exit-o
 dotbot --plugin src/brew.py -c packages/macos.conf.yaml --only brew cask tap brewfile --exit-on-failure
 ```
 
-更新软件时，将 `--only` 后的指令改为 `shell`；只更新指定的软件。增删软件需同步调整 YAML 中的安装列表和更新命令。先安装相应包管理器，清单在 `packages/`。第三方插件的原生预演可能被跳过。
+Scoop 插件只补齐未安装软件。macOS 的 brew/cask 跳过已安装软件，Brewfile 由 brew bundle 处理安装和升级。先安装对应包管理器；第三方插件的原生预演可能被跳过。
 
 ## 雾凇
 

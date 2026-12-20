@@ -7,5 +7,5 @@ dotbot --plugin src/scoop.py -c packages/windows.conf.yaml --only scoop --exit-o
 dotbot --plugin src/brew.py -c packages/macos.conf.yaml --only brew cask tap brewfile --exit-on-failure
 ```
 
-按平台选一条。更新时改用 `--only shell`，仅更新命令中指定的软件；增删安装列表时同步调整更新命令。
+按平台选一条。Scoop 插件只补齐未安装软件，不提供更新指令。macOS 使用原有 brew/cask/Brewfile 功能；brew/cask 跳过已安装软件，Brewfile 交给 brew bundle 安装和升级。
 Dotbot 使用 `uv tool install dotbot` 独立安装，不属于项目依赖。
