@@ -2,11 +2,11 @@
 
 ## 项目结构
 
-应用和 shell 配置统一存放在 `src/`，按原有分类组织：`home/`、`nvim/`、`shell/`、`rime-custom/`、`autohotkey/`、`karabiner/`、`iterm2/`、`windows/` 和 `conf/`（安装笔记）。
+配置按软件放在 `src/<软件>/`，例如 `src/uv/uv.toml`、`src/maven/settings.xml`、`src/idea/ideavimrc` 和 `src/rime/`。Shell、iTerm2、tmux 的少量配置统一平铺在 `src/shell/`，例如 `profile.ps1`、`iterm2-trigger.json` 和 `tmux.conf`，不设子目录；不再使用 `home/`、`windows/` 目录。
 
-根目录的 `dotbot.*.conf.yaml` 保留为各平台部署入口，`scripts/` 存放维护脚本，`docs/` 存放说明与迁移计划，`backup/` 存放导出的软件清单。`src/` 用于配置源文件，uv 仅管理工具依赖，不构建 Python 包。
+根目录的 `dotbot.*.conf.yaml` 是各平台链接入口；`src/system/` 是 Windows、macOS 通用启动入口，使用方法见 [system 说明](src/system/README.md)；`scripts/` 是维护脚本；`docs/install-notes/` 保留安装笔记；`backup/` 是软件清单快照。uv 只管理工具依赖，不构建 Python 包。
 
-从旧目录结构升级后，需要重新执行对应平台的 Dotbot 命令，将已有符号链接更新到 `src/` 下的新位置。
+从旧结构升级后，重新执行对应平台的 Dotbot 命令，修复指向旧源路径的链接。软件安装方案与插件示例见 [软件管理方案](docs/software-management.md)，当前未接入安装插件。
 
 ## 前置条件
 
@@ -37,72 +37,79 @@ dotbot -c dotbot.linux.conf.yaml
 dotbot -c xxx.yaml -v --dry-run
 ```
 
-## 雾凇拼音：使用 Plum 手动安装
+## 雾凇拼音：使用 Git 浅克隆
 
-### 已使用旧版链接的机器：先迁移
+先安装 Rime 客户端（Windows 小狼毫、macOS 鼠须管）及 Git。雾凇源码独立安装在 Rime **用户目录**，不作为本项目子模块，不使用 Plum；个人补丁由 Dotbot 链接。
 
-本项目已移除雾凇拼音子模块。手动移除用户目录中指向旧 `dotfiles/rime-ice` 的链接项，只移除链接本身。
-保留指向 `src/rime-custom` 的个人配置链接，以及真实的 `build/`、用户词典等目录。确认没有遗留的雾凇源码链接后再安装。
+### 旧机器迁移
 
-### Windows 安装
+先退出输入法，备份用户目录的实际内容，尤其是用户词典和个人补丁。若已有 Rime 用户目录，先将整个目录改名备份，再向原位置 clone；不要直接 clone 到已有的非空目录。之后按需恢复用户词典等数据，不要把旧的上游方案文件和源码链接整体复制回去。
 
-打开 **Git Bash**，执行：
+旧版 Dotbot 链接的目标可能是 `dotfiles/rime-ice`、`src/rime-custom` 或其他旧位置。移除旧链接时只移除链接本身，不删除其指向的源文件。新配置不再链接 `custom_phrase.txt`，而是通过 `rime_ice.custom.yaml` 让全拼读取 `dotfiles_phrase.txt`，保留上游跟踪的 `custom_phrase.txt` 不变。
 
-```bash
-cd ~
-git clone https://github.com/rime/plum.git plum
-cd ~/plum
-bash rime-install iDvel/rime-ice --deploy
+若已经有自定义的 `rime_ice.custom.yaml`，先把需要的选项合并到 `src/rime/rime_ice.custom.yaml`，再备份并移走冲突文件。其他个人配置目标存在真实文件时同样先合并、备份，避免强制覆盖。
+
+### Windows / PowerShell
+
+以下示例使用默认用户目录；若你在小狼毫中自定义了目录，将变量改为实际路径，并同步调整 `dotbot.win.conf.yaml` 中 Rime 的目标路径。程序安装目录和用户目录不同。
+
+```powershell
+$rimeUserDir = Join-Path $env:APPDATA 'Rime'
+# 确认该路径不存在，或是空目录；已有数据请先改名备份
+git clone --depth 1 https://github.com/iDvel/rime-ice.git "$rimeUserDir"
 ```
 
-如果已有 `~/plum`，跳过 clone，进入该目录后执行 `git pull --ff-only` 即可。
-
-安装成功后，回到 **PowerShell**，进入本 dotfiles 仓库，应用个人配置：
+克隆成功后，在本 dotfiles 仓库执行：
 
 ```powershell
 uv run dotbot -c dotbot.win.conf.yaml
 ```
 
-Windows 创建符号链接需要启用开发者模式或使用管理员权限。若个人配置目标已是真实文件，先备份并移走冲突文件，再执行 Dotbot；不要启用强制覆盖。
+创建符号链接需要开发者模式或管理员权限。最后在小狼毫菜单中「重新部署」。该 Dotbot 命令也会应用其他 Windows 配置。
 
-最后在小狼毫托盘菜单中选择「重新部署」。
+### macOS / Terminal
 
-### macOS 安装
-
-打开 **Terminal**，执行：
+同样先备份已有目录；若使用自定义用户目录，修改变量及 `dotbot.mac.conf.yaml` 的 Rime 目标路径。
 
 ```bash
-cd ~
-git clone https://github.com/rime/plum.git plum
-cd ~/plum
-bash rime-install iDvel/rime-ice --deploy
+rime_user_dir="$HOME/Library/Rime"
+git clone --depth 1 https://github.com/iDvel/rime-ice.git "$rime_user_dir"
 ```
 
-如果已有 `~/plum`，跳过 clone，进入该目录后执行 `git pull --ff-only` 即可。
-
-安装成功后进入本 dotfiles 仓库，应用个人配置：
+克隆成功后，在本 dotfiles 仓库执行：
 
 ```bash
 uv run dotbot -c dotbot.mac.conf.yaml
 ```
 
-若个人配置目标已是真实文件，先备份并移走冲突文件，再执行 Dotbot。最后在鼠须管菜单中选择「重新部署」。以上 Dotbot 命令也会应用该平台的其他配置。
+最后在鼠须管菜单中「重新部署」。该 Dotbot 命令也会应用其他 macOS 配置。
 
-### 更新与验证
+### 更新
 
-Windows 在 Git Bash、macOS 在 Terminal 中执行同一组命令：
+Windows / PowerShell：
 
-```bash
-cd ~/plum
-git pull --ff-only
-bash rime-install iDvel/rime-ice --deploy
+```powershell
+$rimeUserDir = Join-Path $env:APPDATA 'Rime'
+git -C "$rimeUserDir" status --short
+git -C "$rimeUserDir" pull --ff-only
 ```
 
-个人修改保存在 `src/rime-custom/` 的补丁和短语中，避免直接修改安装的方案和词库。安装或更新后检查个人配置链接是否仍指向本项目；若被替换为真实文件，先备份并移走该文件，再运行对应平台的 Dotbot 命令并重新部署。
+macOS / Terminal：
 
-本项目的 `default.custom.yaml` 已选择全拼方案 `rime_ice`。重新部署后，切换到 Rime 测试中文输入，按 `F3` 查看本项目配置的方案菜单；出现编译错误时检查用户目录中的部署日志。
+```bash
+rime_user_dir="$HOME/Library/Rime"
+git -C "$rime_user_dir" status --short
+git -C "$rime_user_dir" pull --ff-only
+```
 
-以上命令参考[雾凇拼音安装说明](https://github.com/iDvel/rime-ice#安装)，通过 [Plum](https://github.com/rime/plum) 的 `rime-install` 入口执行。安装器会下载工具、方案和词库，需要网络访问。
+自定义路径需要同步替换上面的变量。遇到本地修改或冲突先停下处理，不执行强制 reset；更新后重新部署。
+
+自己的配置保存在 `src/rime/`，不要直接修改上游方案。`dotfiles_phrase.txt` 是个人额外文件，Git 可能将它显示为未跟踪文件；可在该 Rime 仓库的 `.git/info/exclude` 中加入 `/dotfiles_phrase.txt`，无需修改上游 `.gitignore`。
+
+当前使用全拼 `rime_ice`，按 `F3` 查看个人方案菜单；重新部署后检查短语和候选数量是否生效。新短语文件的表名已调整，旧用户目录里的 `custom_phrase.txt` 链接需要按前述迁移步骤处理。
+
+- [雾凇拼音上游](https://github.com/iDvel/rime-ice)
+- [软件安装与 Dotbot 插件方案](docs/software-management.md)
 
 ## 参考资料
 

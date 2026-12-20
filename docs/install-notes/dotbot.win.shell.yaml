@@ -1,11 +1,10 @@
-# maven / uv / docker / neovim / tldr / nvm / pipx / conda
+# maven / uv / docker / neovim / tldr / nvm / pipx
 
 # scoop install main/git
 # scoop install 7zip
 # scoop install postgresql
 # scoop install mysql
 # scoop install anki
-# scoop install miniconda3
 # scoop install dbeaver
 
 # 中优先级
