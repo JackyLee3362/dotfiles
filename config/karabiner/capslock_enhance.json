@@ -229,7 +229,8 @@
             "^com\\.apple\\.Safari",
             "^com\\.google\\.Chrome",
             "^com\\.microsoft\\.edgemac",
-            "^com\\.vivaldi\\.Vivaldi"
+            "^com\\.vivaldi\\.Vivaldi",
+            "^com\\.openai\\.codex$"
           ]
         }
       ],
